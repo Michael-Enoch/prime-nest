@@ -36,7 +36,7 @@ function PageSkeleton() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" aria-hidden="true">
           {Array.from({ length: 6 }, (_, index) => (
             <div key={index} className="space-y-3 bg-white border border-[#E1E6EA] p-3">
-              <div className="aspect-[4/3] bg-[#E9EEF2] animate-pulse" />
+              <div className="aspect-4/3 bg-[#E9EEF2] animate-pulse" />
               <div className="h-3 w-2/5 bg-[#E1E6EA] animate-pulse" />
               <div className="h-5 w-4/5 bg-[#E1E6EA] animate-pulse" />
               <div className="h-4 w-1/2 bg-[#E1E6EA] animate-pulse" />
