@@ -34,7 +34,7 @@ function PropertyCardComponent({ property, onViewDetails }: PropertyCardProps) {
             src={imageUrl(property.image, "w=700&h=525&fit=crop&auto=format")}
             alt={property.alt}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             onError={handleImageError}
           />
