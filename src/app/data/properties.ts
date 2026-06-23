@@ -8,15 +8,15 @@ const propertyImages = [
   "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3",
   "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde",
   "https://images.unsplash.com/photo-1600607688969-a5bfcd646154",
-  "https://images.unsplash.com/photo-1600573472592-401b489a3cdc",
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
   "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
-  "https://images.unsplash.com/photo-1600607687644-c7171b42498b",
+  "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
   "https://images.unsplash.com/photo-1497366754035-f200968a6e72",
   "https://images.unsplash.com/photo-1497366811353-6870744d04b2",
   "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b",
   "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde",
   "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b",
-  "https://images.unsplash.com/photo-1600607687644-c7171b42498b",
+  "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3",
 ] as const;
 
 const sharedDocs = ["Deed of Assignment", "Survey Plan", "Gazette"];
