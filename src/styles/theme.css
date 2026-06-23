@@ -4,45 +4,44 @@
   --font-size: 16px;
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', -apple-system, sans-serif;
-  /* Warmer ivory base — more couture than clinical white */
-  --background: #FAF8F5;
-  --foreground: #181614;
+  /* PrimeNest real estate demo palette */
+  --background: #F3F5F7;
+  --foreground: #0E2436;
   --card: #FFFFFF;
-  --card-foreground: #181614;
+  --card-foreground: #0E2436;
   --popover: #FFFFFF;
-  --popover-foreground: #181614;
-  --primary: #181614;
-  --primary-foreground: #FAF8F5;
-  --secondary: #F4F1EC;
-  --secondary-foreground: #181614;
-  --muted: #EDE9E3;
-  --muted-foreground: #78746E;
-  /* Gold accent — warm, not too yellow */
-  --accent: #C9A96E;
-  --accent-foreground: #181614;
+  --popover-foreground: #0E2436;
+  --primary: #0E2436;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E9EEF2;
+  --secondary-foreground: #0E2436;
+  --muted: #E1E6EA;
+  --muted-foreground: #66737F;
+  --accent: #C6A15B;
+  --accent-foreground: #0E2436;
   --destructive: #c0392b;
   --destructive-foreground: #ffffff;
-  --border: #E5E0D8;
+  --border: #D6DEE5;
   --input: transparent;
-  --input-background: #F4F1EC;
-  --switch-background: #C9A96E;
+  --input-background: #E9EEF2;
+  --switch-background: #C6A15B;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #C9A96E;
+  --ring: #C6A15B;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0rem;
-  --sidebar: #F5F3EF;
-  --sidebar-foreground: #1C1C1C;
-  --sidebar-primary: #1C1C1C;
-  --sidebar-primary-foreground: #FAFAF8;
-  --sidebar-accent: #F0EDE8;
-  --sidebar-accent-foreground: #1C1C1C;
-  --sidebar-border: #E8E4DE;
-  --sidebar-ring: #C9A96E;
+  --sidebar: #F3F5F7;
+  --sidebar-foreground: #0E2436;
+  --sidebar-primary: #0E2436;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E9EEF2;
+  --sidebar-accent-foreground: #0E2436;
+  --sidebar-border: #D6DEE5;
+  --sidebar-ring: #C6A15B;
 }
 
 .dark {

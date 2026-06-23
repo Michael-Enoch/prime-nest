@@ -1,232 +1,234 @@
-import type { MediaAsset, ProductCategory } from "./types";
+import type { MediaAsset, PropertyCategory } from "./types";
 
-export interface CollectionPillar {
-  key: ProductCategory;
+export interface PropertyPillar {
+  key: PropertyCategory;
   title: string;
   sub: string;
   cta: string;
   image: MediaAsset;
 }
 
-export interface LookbookSlide {
+export interface ShowcaseSlide {
   image: MediaAsset;
   label: string;
   sub: string;
 }
 
-export interface Reel {
+export interface MediaReel {
   id: number;
   thumbnail: MediaAsset;
   caption: string;
   duration: string;
-  tag: ProductCategory;
+  tag: PropertyCategory;
 }
 
 export const HOME_MEDIA = {
   hero: {
-    src: "https://images.unsplash.com/photo-1549416878-b9ca95e26903",
-    alt: "Elegant bridal gown - Renie O Fashion, Port Harcourt luxury womenswear",
+    src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+    alt: "Premium residential property exterior for PrimeNest Realty",
   },
-  bridalFeature: {
-    src: "https://images.unsplash.com/photo-1596181243306-e02a1897afb1",
-    alt: "Bride in a wedding gown - Renie O Fashion bridal collection Port Harcourt",
+  inspectionFeature: {
+    src: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3",
+    alt: "Modern property interior prepared for an inspection request",
   },
-  academyTeaser: {
-    src: "https://images.unsplash.com/photo-1631253205802-4dcc28e54b3e",
-    alt: "Fashion class in session - Renie O Fashion Academy Port Harcourt",
+  diasporaTeaser: {
+    src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72",
+    alt: "Professional real estate advisory setting for diaspora buyers",
   },
-  instagram: [
+  gallery: [
     {
-      src: "https://images.unsplash.com/photo-1622277430358-f4d134452e2e",
-      alt: "Renie O Fashion bridal inspiration",
+      src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      alt: "PrimeNest Realty residential exterior placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1631002724711-d1ae3cf651b0",
-      alt: "Renie O Fashion evening couture inspiration",
+      src: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde",
+      alt: "PrimeNest Realty estate home placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1773858439833-487381cf6fd8",
-      alt: "Renie O Fashion ready-to-wear inspiration",
+      src: "https://images.unsplash.com/photo-1600607688969-a5bfcd646154",
+      alt: "PrimeNest Realty land and development placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1549416878-b9ca95e26903",
-      alt: "Renie O Fashion bridal atelier inspiration",
+      src: "https://images.unsplash.com/photo-1497366811353-6870744d04b2",
+      alt: "PrimeNest Realty commercial property placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1692643364142-8478eeb45a4b",
-      alt: "Renie O Fashion red gown inspiration",
+      src: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
+      alt: "PrimeNest Realty shortlet interior placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1773858440890-2100b53e1125",
-      alt: "Renie O Fashion ivory dress inspiration",
+      src: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b",
+      alt: "PrimeNest Realty premium home placeholder",
     },
   ],
 } as const;
 
 export const ABOUT_MEDIA = {
   hero: {
-    src: "https://images.unsplash.com/photo-1622277430358-f4d134452e2e",
-    alt: "Renie O Fashion - Port Harcourt fashion designer",
+    src: "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
+    alt: "PrimeNest Realty investment guide property exterior",
   },
-  designer: {
-    src: "https://images.unsplash.com/photo-1549416878-b9ca95e26903",
-    alt: "Renie O Fashion bridal atelier",
+  advisor: {
+    src: "https://images.unsplash.com/photo-1560518883-ce09059eeffa",
+    alt: "Property advisor discussing inspection details with a buyer",
   },
   lifestyle: [
     {
-      src: "https://images.unsplash.com/photo-1622277430358-f4d134452e2e",
-      alt: "Atelier lifestyle 1",
+      src: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde",
+      alt: "Residential estate inspection placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1631002724711-d1ae3cf651b0",
-      alt: "Atelier lifestyle 2",
+      src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72",
+      alt: "Commercial office inspection placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1773858439833-487381cf6fd8",
-      alt: "Atelier lifestyle 3",
+      src: "https://images.unsplash.com/photo-1600607687644-c7171b42498b",
+      alt: "Shortlet apartment inspection placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1549416878-b9ca95e26903",
-      alt: "Atelier lifestyle 4",
+      src: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3",
+      alt: "Property interior walkthrough placeholder",
     },
   ],
 } as const;
 
-export const COLLECTION_PILLARS: readonly CollectionPillar[] = [
+export const PROPERTY_PILLARS: readonly PropertyPillar[] = [
   {
-    key: "Bridals",
-    title: "Bridals",
-    sub: "Your dream gown, crafted to perfection",
-    cta: "Book Bridal Consultation",
+    key: "Residential",
+    title: "Residential Estates",
+    sub: "Family homes, terraces, duplexes, and apartment investments",
+    cta: "Browse Residential",
     image: {
-      src: "https://images.unsplash.com/photo-1622277430358-f4d134452e2e",
-      alt: "Bridals collection - Renie O Fashion",
+      src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+      alt: "Residential estate property category",
     },
   },
   {
-    key: "Bespoke",
-    title: "Bespoke",
-    sub: "Tailored entirely to your vision",
-    cta: "Request Custom Order",
+    key: "Land",
+    title: "Land & Investment",
+    sub: "Estate plots and strategic land opportunities",
+    cta: "Browse Land",
     image: {
-      src: "https://images.unsplash.com/photo-1631002724711-d1ae3cf651b0",
-      alt: "Bespoke collection - Renie O Fashion",
+      src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
+      alt: "Land and investment property category",
     },
   },
   {
-    key: "Ready-to-Wear",
-    title: "Ready-to-Wear",
-    sub: "Luxury pieces, available now",
-    cta: "Shop the Collection",
+    key: "Shortlets",
+    title: "Shortlets",
+    sub: "Furnished stays for business, leisure, and city visits",
+    cta: "Browse Shortlets",
     image: {
-      src: "https://images.unsplash.com/photo-1773858439833-487381cf6fd8",
-      alt: "Ready-to-Wear collection - Renie O Fashion",
+      src: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
+      alt: "Shortlet apartment category",
+    },
+  },
+  {
+    key: "Commercial",
+    title: "Commercial Properties",
+    sub: "Offices, retail units, and business spaces",
+    cta: "Browse Commercial",
+    image: {
+      src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72",
+      alt: "Commercial office property category",
     },
   },
 ] as const;
 
-export const LOOKBOOK_SLIDES: readonly LookbookSlide[] = [
+export const SHOWCASE_SLIDES: readonly ShowcaseSlide[] = [
   {
     image: {
-      src: "https://images.unsplash.com/photo-1622277430358-f4d134452e2e",
-      alt: "The Bridal Edit - Renie O Fashion",
+      src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+      alt: "Residential estate showcase for PrimeNest Realty",
     },
-    label: "The Bridal Edit",
-    sub: "Bridal Collection 2025",
+    label: "Residential Estates",
+    sub: "Homes with clear inspection support",
   },
   {
     image: {
-      src: "https://images.unsplash.com/photo-1631002724711-d1ae3cf651b0",
-      alt: "Evening Couture - Renie O Fashion",
+      src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
+      alt: "Land investment showcase for PrimeNest Realty",
     },
-    label: "Evening Couture",
-    sub: "Bespoke - Made for You",
+    label: "Land & Investment",
+    sub: "Estate plots and documentation guidance",
   },
   {
     image: {
-      src: "https://images.unsplash.com/photo-1773858439833-487381cf6fd8",
-      alt: "Port Harcourt Luxe - Renie O Fashion",
+      src: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
+      alt: "Shortlet media showcase for PrimeNest Realty",
     },
-    label: "Port Harcourt Luxe",
-    sub: "Ready-to-Wear Collection",
+    label: "Shortlets",
+    sub: "Availability and video tour requests",
   },
   {
     image: {
-      src: "https://images.unsplash.com/photo-1549416878-b9ca95e26903",
-      alt: "The Altar Moment - Renie O Fashion",
+      src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72",
+      alt: "Commercial property showcase for PrimeNest Realty",
     },
-    label: "The Altar Moment",
-    sub: "Bridal - Cathedral Series",
-  },
-  {
-    image: {
-      src: "https://images.unsplash.com/photo-1692643364142-8478eeb45a4b",
-      alt: "Bold and Sculpted - Renie O Fashion",
-    },
-    label: "Bold & Sculpted",
-    sub: "Ready-to-Wear 2025",
+    label: "Commercial Spaces",
+    sub: "Office and retail enquiries",
   },
 ] as const;
 
-export const REELS: readonly Reel[] = [
+export const REELS: readonly MediaReel[] = [
   {
     id: 1,
     thumbnail: {
-      src: "https://images.unsplash.com/photo-1622277430358-f4d134452e2e",
-      alt: "The Perfect Bridal Reveal",
+      src: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3",
+      alt: "Greenfield Luxury Estate video tour placeholder",
     },
-    caption: "The Perfect Bridal Reveal",
+    caption: "Greenfield Luxury Estate video tour placeholder",
     duration: "0:48",
-    tag: "Bridals",
+    tag: "Residential",
   },
   {
     id: 2,
     thumbnail: {
-      src: "https://images.unsplash.com/photo-1631002724711-d1ae3cf651b0",
-      alt: "Behind the Seams - Bespoke Fitting Day",
+      src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
+      alt: "Prime Estate Land site inspection placeholder",
     },
-    caption: "Behind the Seams - Bespoke Fitting Day",
+    caption: "Prime Estate Land site inspection placeholder",
     duration: "1:12",
-    tag: "Bespoke",
+    tag: "Land",
   },
   {
     id: 3,
     thumbnail: {
-      src: "https://images.unsplash.com/photo-1773858439833-487381cf6fd8",
-      alt: "New Collection Drop",
+      src: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
+      alt: "Nova Shortlet Apartment media placeholder",
     },
-    caption: "New Collection Drop",
+    caption: "Nova Shortlet Apartment video request placeholder",
     duration: "0:32",
-    tag: "Ready-to-Wear",
+    tag: "Shortlets",
   },
   {
     id: 4,
     thumbnail: {
-      src: "https://images.unsplash.com/photo-1549416878-b9ca95e26903",
-      alt: "Cathedral Train Magic",
+      src: "https://images.unsplash.com/photo-1497366811353-6870744d04b2",
+      alt: "Metro Plaza Office Space media placeholder",
     },
-    caption: "Cathedral Train Magic",
+    caption: "Metro Plaza Office Space walkthrough placeholder",
     duration: "0:55",
-    tag: "Bridals",
+    tag: "Commercial",
   },
   {
     id: 5,
     thumbnail: {
-      src: "https://images.unsplash.com/photo-1692643364142-8478eeb45a4b",
-      alt: "Styling Session - The Red Gown",
+      src: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde",
+      alt: "Orchid Court Residences media placeholder",
     },
-    caption: "Styling Session - The Red Gown",
+    caption: "Orchid Court Residences inspection highlight",
     duration: "0:44",
-    tag: "Ready-to-Wear",
+    tag: "Residential",
   },
   {
     id: 6,
     thumbnail: {
-      src: "https://images.unsplash.com/photo-1758900727792-e411697fc0a7",
-      alt: "Aso-ebi Custom Order",
+      src: "https://images.unsplash.com/photo-1600607688969-a5bfcd646154",
+      alt: "Sapphire Gardens Phase 2 media placeholder",
     },
-    caption: "Aso-ebi Custom Order",
+    caption: "Sapphire Gardens Phase 2 location preview",
     duration: "1:04",
-    tag: "Bespoke",
+    tag: "Land",
   },
 ] as const;

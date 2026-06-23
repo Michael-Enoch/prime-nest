@@ -1,40 +1,36 @@
-import { useState, useEffect } from "react";
-import { ShoppingBag, Menu, X, Search, Heart, MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Building2, ClipboardList, Heart, Menu, MessageCircle, Search, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { useNavigate, useLocation } from "react-router";
-import { useShop } from "../context/ShopContext";
+import { useLocation, useNavigate } from "react-router";
 import { WA } from "../config";
+import { useProperties } from "../context/PropertyContext";
 import { lockBodyScroll } from "../lib/bodyScrollLock";
 
 interface NavbarProps {
   onOpenSearch: () => void;
-  onOpenCart: () => void;
-  onOpenWishlist: () => void;
+  onOpenInspectionList: () => void;
+  onOpenSaved: () => void;
 }
 
 const NAV_LINKS = [
-  { label: "Shop", to: "/shop" },
-  { label: "Bridals", to: "/shop/Bridals" },
-  { label: "Bespoke", to: "/shop/Bespoke" },
-  { label: "Academy", to: "/about" },
-  { label: "About", to: "/about" },
-] as const;
-
-const MOBILE_LINKS = [
   { label: "Home", to: "/" },
-  { label: "Bridals", to: "/shop/Bridals" },
-  { label: "Bespoke", to: "/shop/Bespoke" },
-  { label: "Ready-to-Wear", to: "/shop/Ready-to-Wear" },
-  { label: "Academy", to: "/about" },
-  { label: "About", to: "/about" },
+  { label: "Properties", to: "/properties" },
+  { label: "Residential", to: "/properties/residential" },
+  { label: "Land", to: "/properties/land" },
+  { label: "Shortlets", to: "/properties/shortlets" },
+  { label: "Commercial", to: "/properties/commercial" },
+  { label: "Investment Guide", to: "/investment-guide" },
+  { label: "Contact", to: "/contact" },
 ] as const;
 
-export function Navbar({ onOpenSearch, onOpenCart, onOpenWishlist }: NavbarProps) {
+const MOBILE_LINKS = NAV_LINKS;
+
+export function Navbar({ onOpenSearch, onOpenInspectionList, onOpenSaved }: NavbarProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { cartCount, wishlist } = useShop();
+  const { inspectionCount, savedProperties } = useProperties();
 
   useEffect(() => {
     const getScrollTop = () =>
@@ -49,7 +45,6 @@ export function Navbar({ onOpenSearch, onOpenCart, onOpenWishlist }: NavbarProps
     };
   }, [location.pathname]);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
@@ -73,9 +68,20 @@ export function Navbar({ onOpenSearch, onOpenCart, onOpenWishlist }: NavbarProps
 
   const isActiveLink = (to: string) => {
     if (to === "/") return location.pathname === "/";
-    if (to === "/shop") return location.pathname === "/shop";
+    if (to === "/properties") return location.pathname === "/properties" || location.pathname === "/shop";
     return location.pathname.startsWith(to);
   };
+
+  const navClass = (to: string) =>
+    `text-[11px] uppercase tracking-widest transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C6A15B] focus-visible:outline-offset-2 ${
+      isActiveLink(to)
+        ? isHomeAtTop
+          ? "text-white border-b border-white/60 pb-0.5"
+          : "text-foreground border-b border-foreground pb-0.5"
+        : isHomeAtTop
+        ? "text-white/72 hover:text-white"
+        : "text-muted-foreground hover:text-foreground"
+    }`;
 
   return (
     <>
@@ -83,108 +89,104 @@ export function Navbar({ onOpenSearch, onOpenCart, onOpenWishlist }: NavbarProps
         role="banner"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           useSolidHeader
-            ? "bg-white shadow-[0_1px_12px_rgba(0,0,0,0.07)] border-b border-[#F0EDE8]"
+            ? "bg-white shadow-[0_1px_18px_rgba(14,36,54,0.09)] border-b border-[#E1E6EA]"
             : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
             <button
               onClick={() => navigate("/")}
-              className="flex flex-col items-start leading-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96E] focus-visible:outline-offset-2"
-              aria-label="Maple Stitches — go to home"
+              className="flex items-center gap-2.5 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C6A15B] focus-visible:outline-offset-2"
+              aria-label="PrimeNest Realty - go to home"
             >
               <span
-                style={{ fontFamily: "var(--font-display)", letterSpacing: "0.06em" }}
-                className={`text-xl md:text-2xl uppercase transition-colors ${isHomeAtTop ? "text-[#FAF8F5]" : "text-foreground"}`}
+                className={`w-9 h-9 border flex items-center justify-center transition-colors ${
+                  isHomeAtTop ? "border-white/45 text-white" : "border-[#C6A15B] text-[#0E2436]"
+                }`}
               >
-                Amara
+                <Building2 size={18} aria-hidden="true" />
               </span>
-              <span
-                style={{ fontFamily: "var(--font-body)", letterSpacing: "0.3em" }}
-                className={`text-[9px] uppercase transition-colors ${isHomeAtTop ? "text-[#C9A96E]" : "text-muted-foreground"}`}
-              >
-                Fashion · PHC
+              <span className="flex flex-col items-start leading-none">
+                <span
+                  style={{ fontFamily: "var(--font-display)", letterSpacing: "0.04em" }}
+                  className={`text-lg md:text-xl uppercase transition-colors ${
+                    isHomeAtTop ? "text-white" : "text-foreground"
+                  }`}
+                >
+                  PrimeNest
+                </span>
+                <span
+                  style={{ fontFamily: "var(--font-body)", letterSpacing: "0.22em" }}
+                  className={`text-[9px] uppercase transition-colors ${
+                    isHomeAtTop ? "text-[#E8C878]" : "text-muted-foreground"
+                  }`}
+                >
+                  Realty PHC
+                </span>
               </span>
             </button>
 
-            {/* Desktop Nav */}
-            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 lg:gap-9">
-              {NAV_LINKS.map((l) => (
+            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
+              {NAV_LINKS.slice(1).map((link) => (
                 <button
-                  key={l.label}
-                  onClick={() => navigate(l.to)}
-                  className={`text-[11px] uppercase tracking-widest transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96E] focus-visible:outline-offset-2 ${
-                    isActiveLink(l.to)
-                        ? isHomeAtTop
-                          ? "text-[#FAF8F5] border-b border-[#FAF8F5]/60 pb-0.5"
-                          : "text-foreground border-b border-foreground pb-0.5"
-                      : isHomeAtTop
-                      ? "text-[#FAF8F5]/70 hover:text-[#FAF8F5]"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
+                  key={link.label}
+                  onClick={() => navigate(link.to)}
+                  className={navClass(link.to)}
                   style={{ fontFamily: "var(--font-body)" }}
                 >
-                  {l.label}
+                  {link.label}
                 </button>
               ))}
             </nav>
 
-            {/* Icon controls */}
             <div className="flex items-center gap-0.5">
-              {/* Search */}
               <button
                 onClick={onOpenSearch}
-                aria-label="Search products"
-                className={`p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96E] ${
-                  isHomeAtTop ? "text-[#FAF8F5]/70 hover:text-[#FAF8F5]" : "text-muted-foreground hover:text-foreground"
+                aria-label="Search properties"
+                className={`p-2.5  flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[#C6A15B] ${
+                  isHomeAtTop ? "text-white/72 hover:text-white" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Search size={17} aria-hidden="true" />
               </button>
 
-              {/* Wishlist — opens wishlist tab */}
               <button
-                onClick={onOpenWishlist}
-                aria-label={`Saved items${wishlist.length > 0 ? ` (${wishlist.length})` : ""}`}
-                className={`p-2.5 min-w-[44px] min-h-[44px] relative flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96E] ${
-                  isHomeAtTop ? "text-[#FAF8F5]/70 hover:text-[#FAF8F5]" : "text-muted-foreground hover:text-foreground"
+                onClick={onOpenSaved}
+                aria-label={`Saved properties${savedProperties.length > 0 ? ` (${savedProperties.length})` : ""}`}
+                className={`p-2.5 relative flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C6A15B] ${
+                  isHomeAtTop ? "text-white/72 hover:text-white" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Heart size={17} aria-hidden="true" />
-                {wishlist.length > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-[#C9A96E] text-white text-[9px] rounded-full flex items-center justify-center pointer-events-none" aria-hidden="true">
-                    {wishlist.length}
+                {savedProperties.length > 0 && (
+                  <span className="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-[#C6A15B] text-white text-[9px] rounded-full flex items-center justify-center pointer-events-none" aria-hidden="true">
+                    {savedProperties.length}
                   </span>
                 )}
               </button>
 
-              {/* Cart — opens cart tab */}
               <button
-                onClick={onOpenCart}
-                aria-label={`Shopping cart${cartCount > 0 ? ` (${cartCount} items)` : ""}`}
-                className={`p-2.5 min-w-[44px] min-h-[44px] relative flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96E] ${
-                  isHomeAtTop ? "text-[#FAF8F5]/70 hover:text-[#FAF8F5]" : "text-muted-foreground hover:text-foreground"
+                onClick={onOpenInspectionList}
+                aria-label={`Inspection list${inspectionCount > 0 ? ` (${inspectionCount})` : ""}`}
+                className={`p-2.5 relative flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C6A15B] ${
+                  isHomeAtTop ? "text-white/72 hover:text-white" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <ShoppingBag size={17} aria-hidden="true" />
-                {cartCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-[#C9A96E] text-white text-[9px] rounded-full flex items-center justify-center pointer-events-none" aria-hidden="true">
-                    {cartCount}
+                <ClipboardList size={17} aria-hidden="true" />
+                {inspectionCount > 0 && (
+                  <span className="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-[#C6A15B] text-white text-[9px] rounded-full flex items-center justify-center pointer-events-none" aria-hidden="true">
+                    {inspectionCount}
                   </span>
                 )}
               </button>
 
-              {/* Hamburger (mobile) */}
               <button
-                className={`md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96E] ${
-                  isHomeAtTop ? "text-[#FAF8F5]/70 hover:text-[#FAF8F5]" : "text-muted-foreground hover:text-foreground"
+                className={`lg:hidden p-2.5  flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C6A15B] ${
+                  isHomeAtTop ? "text-white/72 hover:text-white" : "text-muted-foreground hover:text-foreground"
                 }`}
-                onClick={() => setMenuOpen(!menuOpen)}
+                onClick={() => setMenuOpen((open) => !open)}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                // aria-expanded={menuOpen}
-                // aria-controls="mobile-nav"
               >
                 {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
               </button>
@@ -193,7 +195,6 @@ export function Navbar({ onOpenSearch, onOpenCart, onOpenWishlist }: NavbarProps
         </div>
       </header>
 
-      {/* Mobile full-screen menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -205,66 +206,76 @@ export function Navbar({ onOpenSearch, onOpenCart, onOpenWishlist }: NavbarProps
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-40 bg-[#1C1C1C] pt-16 md:pt-20 px-6 flex flex-col overflow-y-auto"
+            className="fixed inset-0 z-40 bg-[#0E2436] pt-16 md:pt-20 px-6 flex flex-col overflow-y-auto"
           >
-            {/* Nav links */}
             <nav aria-label="Mobile navigation">
-              <div className="flex flex-col divide-y divide-[#2A2A2A]">
-                {MOBILE_LINKS.map((l) => (
+              <div className="flex flex-col divide-y divide-white/10">
+                {MOBILE_LINKS.map((link) => (
                   <button
-                    key={l.label}
-                    onClick={() => navigate(l.to)}
-                    className="text-2xl text-left text-[#FAF8F5] py-5 cursor-pointer flex items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96E] focus-visible:outline-offset-2"
+                    key={link.label}
+                    onClick={() => navigate(link.to)}
+                    className="text-2xl text-left text-white py-5 cursor-pointer flex items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C6A15B] focus-visible:outline-offset-2"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
-                    {l.label}
-                    <span className="text-[#C9A96E]/50 text-base" aria-hidden="true">→</span>
+                    {link.label}
+                    <span className="text-[#E8C878]/60 text-base" aria-hidden="true">
+                      &gt;
+                    </span>
                   </button>
                 ))}
               </div>
             </nav>
 
-            {/* Utility actions */}
-            <div className="mt-6 flex flex-col gap-1 border-t border-[#2A2A2A] pt-4">
+            <div className="mt-6 flex flex-col gap-1 border-t border-white/10 pt-4">
               <button
-                onClick={() => { onOpenSearch(); setMenuOpen(false); }}
-                className="flex items-center gap-3 text-sm text-[#7A7570] py-3 cursor-pointer hover:text-[#FAF8F5] transition-colors min-h-[44px]"
+                onClick={() => {
+                  onOpenSearch();
+                  setMenuOpen(false);
+                }}
+                className="flex items-center gap-3 text-sm text-white/62 py-3 cursor-pointer hover:text-white transition-colors min-h-[44px]"
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                <Search size={15} aria-hidden="true" /> Search
+                <Search size={15} aria-hidden="true" /> Search Properties
               </button>
               <button
-                onClick={() => { onOpenCart(); setMenuOpen(false); }}
-                className="flex items-center gap-3 text-sm text-[#7A7570] py-3 cursor-pointer hover:text-[#FAF8F5] transition-colors min-h-[44px]"
+                onClick={() => {
+                  onOpenInspectionList();
+                  setMenuOpen(false);
+                }}
+                className="flex items-center gap-3 text-sm text-white/62 py-3 cursor-pointer hover:text-white transition-colors min-h-[44px]"
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                <ShoppingBag size={15} aria-hidden="true" /> Cart{cartCount > 0 ? ` (${cartCount})` : ""}
+                <ClipboardList size={15} aria-hidden="true" /> Inspection List
+                {inspectionCount > 0 ? ` (${inspectionCount})` : ""}
               </button>
               <button
-                onClick={() => { onOpenWishlist(); setMenuOpen(false); }}
-                className="flex items-center gap-3 text-sm text-[#7A7570] py-3 cursor-pointer hover:text-[#FAF8F5] transition-colors min-h-[44px]"
+                onClick={() => {
+                  onOpenSaved();
+                  setMenuOpen(false);
+                }}
+                className="flex items-center gap-3 text-sm text-white/62 py-3 cursor-pointer hover:text-white transition-colors min-h-[44px]"
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                <Heart size={15} aria-hidden="true" /> Saved{wishlist.length > 0 ? ` (${wishlist.length})` : ""}
+                <Heart size={15} aria-hidden="true" /> Saved Properties
+                {savedProperties.length > 0 ? ` (${savedProperties.length})` : ""}
               </button>
             </div>
 
-            {/* Bottom CTA */}
-            <div className="mt-auto pb-10 pt-8 border-t border-[#2A2A2A] space-y-3">
+            <div className="mt-auto pb-10 pt-8 border-t border-white/10 space-y-3">
               <p
                 style={{ fontFamily: "var(--font-body)", letterSpacing: "0.15em" }}
-                className="text-[#7A7570] text-xs uppercase"
+                className="text-white/50 text-xs uppercase"
               >
-                Port Harcourt, Nigeria
+                Port Harcourt, Rivers State
               </p>
               <a
-                href={WA.bridalConsult()}
+                href={WA.general()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 bg-[#25D366] text-white text-sm px-5 py-3.5 w-full justify-center min-h-[52px]"
                 style={{ fontFamily: "var(--font-body)" }}
               >
-                <MessageCircle size={16} aria-hidden="true" /> Book Consultation on WhatsApp
+                <MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp
               </a>
             </div>
           </motion.div>

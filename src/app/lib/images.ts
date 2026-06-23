@@ -1,7 +1,10 @@
 import type { SyntheticEvent } from "react";
 
 const FALLBACK_IMAGE =
-  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDYwMCA4MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJbWFnZSB1bmF2YWlsYWJsZSI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9IiNGMEVERTgiLz48cmVjdCB4PSIxMDAiIHk9IjE0MCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI1MjAiIHJ4PSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzlBOTZFIiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii41Ii8+PHBhdGggZD0iTTE1MCA1ODAgMjYwIDQyMGw4MCAxMDBsNjAtNzAgNTAxMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M5QTk2RSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii41Ii8+PGNpcmNsZSBjeD0iNDAwIiBjeT0iMjYwIiByPSI0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzlBOTZFIiBzdHJva2Utd2lkdGg9IjYiIG9wYWNpdHk9Ii41Ii8+PHRleHQgeD0iMzAwIiB5PSI3MTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM3QTc1NzAiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC1zaXplPSIyNCI+UmVuaWUgTyBGYXNoaW9uPC90ZXh0Pjwvc3ZnPg==";
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg width="600" height="800" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Property image unavailable"><rect width="600" height="800" fill="#F3F5F7"/><rect x="76" y="132" width="448" height="380" rx="0" fill="none" stroke="#C6A15B" stroke-width="6" opacity=".8"/><path d="M150 505V310L300 205l150 105v195" fill="none" stroke="#0E2436" stroke-width="10" stroke-linejoin="round"/><path d="M236 505V382h128v123" fill="none" stroke="#0E2436" stroke-width="10"/><path d="M194 330h72M334 330h72" stroke="#C6A15B" stroke-width="8" stroke-linecap="square"/><text x="300" y="620" text-anchor="middle" fill="#0E2436" font-family="Georgia, serif" font-size="30">PrimeNest Realty</text><text x="300" y="660" text-anchor="middle" fill="#66737F" font-family="Arial, sans-serif" font-size="18">Property image placeholder</text></svg>'
+  );
 
 export function imageUrl(src: string, params: string): string {
   if (src.startsWith("data:")) return src;

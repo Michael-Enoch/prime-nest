@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router";
-import { LOOKBOOK_SLIDES } from "../data/media";
+import { SHOWCASE_SLIDES } from "../data/media";
 import { handleImageError, imageUrl } from "../lib/images";
 
 export function LookbookCarousel() {
@@ -28,10 +28,10 @@ export function LookbookCarousel() {
   }, [emblaApi]);
 
   return (
-    <section className="relative bg-[#1C1C1C] overflow-hidden" aria-label="Lookbook slideshow">
+    <section className="relative bg-[#0E2436] overflow-hidden" aria-label="Property showcase slideshow">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex" role="list">
-          {LOOKBOOK_SLIDES.map((slide, i) => (
+          {SHOWCASE_SLIDES.map((slide, i) => (
             <div
               key={i}
               role="listitem"
@@ -47,7 +47,7 @@ export function LookbookCarousel() {
                 decoding="async"
                 onError={handleImageError}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1C]/80 via-[#1C1C1C]/20 to-transparent" aria-hidden="true" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E2436]/82 via-[#0E2436]/20 to-transparent" aria-hidden="true" />
               <div className="absolute bottom-12 md:bottom-16 left-6 md:left-16 right-6 md:right-16">
                 <p
                   style={{ fontFamily: "var(--font-body)", letterSpacing: "0.25em" }}
@@ -71,7 +71,7 @@ export function LookbookCarousel() {
       <div className="absolute bottom-6 right-3 md:bottom-8 md:right-16 flex items-center gap-2 md:gap-3" role="group" aria-label="Carousel controls">
         {/* Dot indicators */}
         <div className="flex gap-1.5 mr-2" role="tablist" aria-label="Go to slide">
-          {LOOKBOOK_SLIDES.map((_, i) => (
+          {SHOWCASE_SLIDES.map((_, i) => (
             <button
               key={i}
               role="tab"
@@ -100,11 +100,11 @@ export function LookbookCarousel() {
         </button>
       </div>
 
-      {/* Vertical "View Collection" label — desktop */}
+      {/* Vertical property link label for desktop */}
       <button
-        onClick={() => navigate("/shop")}
+        onClick={() => navigate("/properties")}
         className="absolute top-1/2 right-6 md:right-16 -translate-y-1/2 hidden md:flex flex-col items-center gap-2 group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A96E]"
-        aria-label="View collection"
+        aria-label="View properties"
       >
         <div className="w-px h-16 bg-white/30 group-hover:bg-[#C9A96E] transition-colors" aria-hidden="true" />
         <span
@@ -112,7 +112,7 @@ export function LookbookCarousel() {
           className="text-white/60 text-[10px] uppercase group-hover:text-[#C9A96E] transition-colors"
           aria-hidden="true"
         >
-          View Collection
+          View Properties
         </span>
       </button>
     </section>

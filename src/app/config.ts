@@ -1,8 +1,15 @@
-const DEFAULT_WHATSAPP_NUMBER = "2348000000000";
+import type { InspectionRequestPayload, PropertyListing } from "./data/types";
 
-function envString(key: string, fallback: string) {
+const DEFAULT_WHATSAPP_NUMBER = "2348000000000";
+const PLACEHOLDER_EMAIL = "sales@primestaterealty.example";
+
+function envString(key: string, fallback = "") {
   const value = import.meta.env[key];
   return typeof value === "string" && value.trim() ? value.trim() : fallback;
+}
+
+function envFirst(keys: string[], fallback = "") {
+  return keys.map((key) => envString(key)).find(Boolean) ?? fallback;
 }
 
 function whatsappNumber(value: string) {
@@ -10,66 +17,100 @@ function whatsappNumber(value: string) {
   return digitsOnly || DEFAULT_WHATSAPP_NUMBER;
 }
 
-export function formatPrice(value: number) {
-  return `NGN ${value.toLocaleString("en-NG")}`;
+export function formatPrice(value: number | null) {
+  if (value === null) return "Request Quote";
+  return `\u20A6${value.toLocaleString("en-NG")}`;
 }
 
-// Central business configuration for Amara Atelier.
-// Replace placeholder values before deploying to production.
+function line(label: string, value: string | undefined) {
+  return value && value.trim() ? `${label}: ${value.trim()}` : "";
+}
+
+// Central business configuration for the PrimeNest Realty demo.
+// Replace placeholder values before deploying for a real company.
 export const BUSINESS = {
-  name: envString("VITE_BUSINESS_NAME", "Amara Atelier"),
-  tagline: "Luxury Womenswear · Port Harcourt",
+  name: envString("VITE_BUSINESS_NAME", "PrimeNest Realty"),
+  fullName: envString("VITE_BUSINESS_FULL_NAME", "PrimeNest Property Group"),
+  tagline: "Premium Properties. Trusted Investments. Seamless Inspections.",
   location: envString("VITE_BUSINESS_LOCATION", "Port Harcourt, Rivers State, Nigeria"),
-  instagram: envString("VITE_INSTAGRAM_HANDLE", "amara_atelier"),
-  instagramUrl: envString("VITE_INSTAGRAM_URL", "https://www.instagram.com/amara_atelier/"),
-  whatsappNumber: whatsappNumber(envString("VITE_WHATSAPP_NUMBER", DEFAULT_WHATSAPP_NUMBER)),
+  email: envString("VITE_BUSINESS_EMAIL", PLACEHOLDER_EMAIL),
+  website: envString("VITE_BUSINESS_WEBSITE", ""),
+  instagram: envFirst(["VITE_BUSINESS_INSTAGRAM", "VITE_INSTAGRAM_HANDLE"], "primestate_realty"),
+  get instagramUrl() {
+    const explicit = envString("VITE_INSTAGRAM_URL");
+    if (explicit) return explicit;
+    return `https://www.instagram.com/${this.instagram.replace(/^@/, "")}/`;
+  },
+  whatsappNumber: whatsappNumber(envFirst(["VITE_BUSINESS_WHATSAPP", "VITE_WHATSAPP_NUMBER"], DEFAULT_WHATSAPP_NUMBER)),
   isUsingPlaceholderWhatsApp:
-    whatsappNumber(envString("VITE_WHATSAPP_NUMBER", DEFAULT_WHATSAPP_NUMBER)) === DEFAULT_WHATSAPP_NUMBER,
+    whatsappNumber(envFirst(["VITE_BUSINESS_WHATSAPP", "VITE_WHATSAPP_NUMBER"], DEFAULT_WHATSAPP_NUMBER)) ===
+    DEFAULT_WHATSAPP_NUMBER,
   get whatsappBase() {
     return `https://wa.me/${this.whatsappNumber}`;
   },
   whatsappLink(message: string) {
     return `${this.whatsappBase}?text=${encodeURIComponent(message)}`;
   },
+  mailtoLink(subject: string, body: string) {
+    return `mailto:${this.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  },
 };
 
-/** Pre-built WhatsApp messages */
 export const WA = {
   general: () =>
-    BUSINESS.whatsappLink("Hi Amara Atelier! I'd like to learn more about your collections."),
+    BUSINESS.whatsappLink("Hello PrimeNest Realty, I'd like to make a property enquiry."),
 
-  bridal: (productName: string, price: number) =>
+  propertyDetails: (property: PropertyListing) =>
     BUSINESS.whatsappLink(
-      `Hi Amara Atelier! I'd like to book a bridal consultation for:\n\n*${productName}*\nStarting from ${formatPrice(price)}\n\nPlease share your availability and next steps.`
+      `Hello PrimeNest Realty, I'm interested in ${property.title} located at ${property.location}. Please send me more details, availability, payment information, and inspection options.`
     ),
 
-  bespoke: (productName: string, price: number) =>
+  requestInspection: (property: PropertyListing) =>
     BUSINESS.whatsappLink(
-      `Hi Amara Atelier! I'd like to commission a bespoke piece:\n\n*${productName}*\nBudget reference: ${formatPrice(price)}+\n\nI'd love to discuss my vision and measurements.`
+      `Hello PrimeNest Realty, I'd like to schedule an inspection for ${property.title} at ${property.location}. Please send available inspection dates, requirements, and contact details.`
     ),
 
-  order: (productName: string, price: number, size: string, category: string) =>
+  inspectionList: (lines: string) =>
     BUSINESS.whatsappLink(
-      `Hi Amara Atelier! I'd like to order:\n\n*${productName}* (${category})\nSize: ${size}\nPrice: ${formatPrice(price)}\n\nPlease confirm availability and delivery details.`
+      `Hello PrimeNest Realty, I'd like to enquire about these selected properties:\n\n${lines}\n\nPlease send availability, payment information, and inspection options.`
     ),
 
-  cart: (lines: string, total: number) =>
+  diasporaBuyer: () =>
     BUSINESS.whatsappLink(
-      `Hi Amara Atelier! I'd like to place an order:\n\n${lines}\n\n*Total: ${formatPrice(total)}*\n\nPlease confirm availability and delivery details.`
+      "Hello PrimeNest Realty, I'm interested in buying property remotely/from outside the city. Please send available options, documentation details, video inspection options, and next steps."
     ),
 
-  academy: () =>
+  commercial: () =>
     BUSINESS.whatsappLink(
-      "Hi Amara! I'm interested in your fashion classes. Please share available courses and fees."
+      "Hello PrimeNest Realty, I'd like to enquire about commercial property options. Please send available spaces, pricing, location details, and inspection options."
     ),
 
-  bridalConsult: () =>
+  videoTour: (property: PropertyListing) =>
     BUSINESS.whatsappLink(
-      "Hi Amara Atelier! I'd like to book a bridal consultation. Please share your availability."
+      `Hello PrimeNest Realty, I'd like to request a video tour for ${property.title} at ${property.location}. Please send available videos or virtual inspection options.`
     ),
 
-  bespokeConsult: () =>
+  brochure: (property: PropertyListing) =>
     BUSINESS.whatsappLink(
-      "Hi Amara Atelier! I'd like to start a bespoke order. Please share next steps."
+      `Hello PrimeNest Realty, I'd like to request the brochure for ${property.title}. Please send the brochure, payment information, and inspection options.`
+    ),
+
+  inspectionRequestFlow: (payload: InspectionRequestPayload) =>
+    BUSINESS.whatsappLink(
+      [
+        "Hello PrimeNest Realty, I'd like to request an inspection.",
+        line("Property", payload.propertyTitle),
+        line("Location", payload.propertyLocation),
+        line("Inspection Type", payload.inspectionType),
+        line("Preferred Date", payload.preferredDate),
+        line("Preferred Time", payload.preferredTime),
+        line("Name", payload.name),
+        line("Phone", payload.phone),
+        line("Email", payload.email),
+        line("Message", payload.message),
+        "Please confirm availability and next steps.",
+      ]
+        .filter(Boolean)
+        .join("\n")
     ),
 };

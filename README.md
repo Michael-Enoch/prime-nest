@@ -1,6 +1,8 @@
-# Renie O Fashion Website
+# PrimeNest Realty Real Estate Demo
 
-Production-ready Vite + React + TypeScript fashion showcase for a Nigerian luxury womenswear brand. The site supports bridal, bespoke, ready-to-wear browsing, wishlist/cart flows, and WhatsApp ordering.
+Frontend-only Vite + React + TypeScript real estate lead-generation demo for a neutral sample brand, PrimeNest Realty. It presents property listings, buyer guidance, and WhatsApp inspection request flows for Nigerian real estate companies.
+
+The demo is suitable for pitching property developers, property companies, and investment brands in Port Harcourt, Rivers State. It does not impersonate any real company.
 
 ## Tech Stack
 
@@ -9,6 +11,8 @@ Production-ready Vite + React + TypeScript fashion showcase for a Nigerian luxur
 - TypeScript
 - Tailwind CSS 4
 - React Router hash routing for static hosting
+- Static/local property data
+- WhatsApp and mailto enquiry fallbacks
 
 ## Install
 
@@ -37,11 +41,13 @@ npm run preview
 Copy `.env.example` to `.env` for local overrides.
 
 ```bash
-VITE_BUSINESS_NAME="Renie O Fashion"
+VITE_BUSINESS_NAME="PrimeNest Realty"
+VITE_BUSINESS_FULL_NAME="PrimeNest Property Group"
 VITE_BUSINESS_LOCATION="Port Harcourt, Rivers State, Nigeria"
-VITE_INSTAGRAM_HANDLE="renie_o_fashion"
-VITE_INSTAGRAM_URL="https://www.instagram.com/renie_o_fashion/"
-VITE_WHATSAPP_NUMBER="2348000000000"
+VITE_BUSINESS_WHATSAPP="2348000000000"
+VITE_BUSINESS_EMAIL="sales@primestaterealty.example"
+VITE_BUSINESS_INSTAGRAM="primestate_realty"
+VITE_BUSINESS_WEBSITE=""
 ```
 
 Before going live, replace the placeholder WhatsApp number with the real business number in international format, digits only, for example `2348012345678`.
@@ -50,39 +56,75 @@ Before going live, replace the placeholder WhatsApp number with the real busines
 
 Runtime business values are read in `src/app/config.ts`. Review these before deployment:
 
-- Business name
+- Business name and full name
 - Business location
-- Instagram handle and URL
 - WhatsApp number
-- Product names, prices, categories, and real images in `src/app/data/products.ts`
+- Email address
+- Instagram handle or URL
+- Website URL if available
+- Property names, prices, locations, categories, images, videos, brochures, documents, and payment plans in `src/app/data/properties.ts`
 
-## Supabase Decision
+## Demo Boundaries
 
-Supabase is intentionally not integrated in this build. The current site is a static showcase/shop with WhatsApp ordering, and it does not need payments, customer accounts, or a backend to run.
+This version is intentionally static and frontend-only. It does not include:
 
-Future Supabase integration should use the existing product service boundary in `src/app/services/productService.ts` so UI components do not need to be rewritten. Add Supabase only when the business needs an admin-managed catalog/gallery or inquiry dashboard.
+- Backend or database
+- Supabase
+- Admin dashboard
+- CRM lead routing
+- Property upload/edit system
+- Customer login
+- Online payment
+- Real calendar sync
+- Map API keys
+- Real booking confirmation
+- Email automation with private credentials
 
-Recommended future Supabase tables:
+Inspection requests are phrased as preferred time requests and are sent to WhatsApp for sales team confirmation.
 
-- `products`
-- `gallery_items`
-- `inquiries`
-- `admin_profiles`
+## Placeholder Content Warning
 
-Required future security rules:
+The current properties, pricing, payment plans, documents, images, videos, brochures, testimonials, and business details are demo placeholders. Do not present them as verified real inventory.
 
-- Enable RLS on every table.
-- Public users may read only active products and published gallery items.
-- Public users may insert validated inquiries only.
-- Public users must not update or delete products, gallery items, inquiries, or admin data.
-- Admin writes must be based on Supabase Auth plus `admin_profiles`, never frontend-only checks.
-- Never expose a `service_role` key in frontend code.
+Before production, a real client must supply:
 
-No SQL migrations are included because Supabase was not integrated.
+- Real company name and copy
+- Real WhatsApp number and email
+- Real property images and videos
+- Real brochures
+- Real property prices
+- Real payment plans
+- Real locations and landmarks
+- Real documentation details
+- Final inspection process
+- Domain name and deployment settings
+- Final CRM/dashboard decision
+
+## Future Backend, CRM, and Dashboard Options
+
+For the current pitch demo, an admin dashboard is not required. Static/local data plus WhatsApp inspection requests are enough to demonstrate the business value.
+
+A dashboard becomes justified when the client needs to frequently manage:
+
+- Property CRUD
+- Image/gallery upload
+- Video/media upload
+- Availability and status
+- Inspection enquiry tracking
+- Staff or realtor assignment
+- Lead notes and lead status
+- Featured property management
+- Project or campaign pages
+- Basic analytics
+- Document labels
+- Brochure upload/management
+- CRM routing
+
+Future integration options include Supabase, Airtable, Google Sheets, EmailJS, a custom backend, HubSpot, Zoho CRM, or an internal sales dashboard.
 
 ## Deployment
 
-The app uses hash routing, so routes like `/#/shop` and `/#/product/1` work on static hosts without rewrite rules.
+The app uses hash routing, so routes like `/#/properties`, `/#/property/greenfield-luxury-estate`, and legacy aliases like `/#/shop` work on static hosts without rewrite rules.
 
 Vercel or Netlify settings:
 
@@ -92,9 +134,9 @@ Vercel or Netlify settings:
 
 ## Notes
 
-- Online card payments are not included.
-- Customer login is not included.
 - `.env` is ignored by git; `.env.example` is safe to commit.
-- `npm audit` should remain clean before deployment.
-- The current build may warn that the main chunk is over 500 kB because the Figma-generated bundle includes a broad UI dependency set. This is a performance optimization target, not a build failure.
-  
+- External links use safe `rel="noopener noreferrer"` where needed.
+- WhatsApp messages are URL encoded.
+- LocalStorage is parsed defensively.
+- `npm audit` should be reviewed before deployment.
+- The build may warn that the main chunk is over 500 kB because the project includes a broad UI dependency set. This is a performance optimization target, not a build failure.
