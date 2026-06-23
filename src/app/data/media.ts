@@ -82,7 +82,7 @@ export const ABOUT_MEDIA = {
       alt: "Commercial office inspection placeholder",
     },
     {
-      src: "https://images.unsplash.com/photo-1600607687644-c7171b42498b",
+      src: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf",
       alt: "Shortlet apartment inspection placeholder",
     },
     {
